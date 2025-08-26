@@ -52,6 +52,7 @@ function useProductTools(expand = false) {
   return {
     total,
     products,
+    product,
     loading,
     error: allError,
     allVariants,
