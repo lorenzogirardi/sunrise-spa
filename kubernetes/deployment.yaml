@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sunrise-deployment
+  labels:
+    app: sunrise
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sunrise
+  template:
+    metadata:
+      labels:
+        app: sunrise
+    spec:
+      containers:
+      - name: sunrise
+        image: YOUR_DOCKER_USERNAME/YOUR_IMAGE_NAME:latest
+        ports:
+        - containerPort: 8080
