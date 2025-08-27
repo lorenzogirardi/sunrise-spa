@@ -1,7 +1,7 @@
-from node
+FROM node:18-alpine
 COPY . /tmp/spa
-RUN cd /tmp/spa && yarn install --frozen-lockfile 
-RUN cd /tmp/spa && yarn build
+RUN cd /tmp/spa && yarn install --frozen-lockfile
+RUN cd /tmp/spa && npm run build
 RUN cd /tmp/spa/Deploy && yarn install --frozen-lockfile
 RUN cp -R /tmp/spa/Deploy /app
 RUN cp -R /tmp/spa/dist /app/dist
